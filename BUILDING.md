@@ -4,7 +4,7 @@
 
 The Nix flake provides the exact toolchain, Pico SDK, and dependencies used for official builds.
 
-### Prerequisites
+### Prerequisites (Bash method)
 
 - [Nix](https://nixos.org/download/) with [flakes enabled](https://nixos.wiki/wiki/Flakes)
 
@@ -13,7 +13,8 @@ The Nix flake provides the exact toolchain, Pico SDK, and dependencies used for 
 > experimental-features = nix-command flakes
 > ```
 
-### Enter the Shell
+### Bash method
+#### Enter the Shell
 
 ```bash
 nix develop
@@ -22,6 +23,21 @@ nix develop
 This sets `PICO_SDK_PATH`, `PICO_EXTRAS_PATH`, and provides GCC ARM 14, CMake, and picotool automatically.
 
 If you use [direnv](https://direnv.net/), the environment loads automatically when you `cd` into the project (run `direnv allow` once).
+
+### Docker method
+#### Enter the Shell
+```bash
+cd ~/BlueSCSI-v2
+docker build -t bs-nix . ; Only on first build or when flake files change
+docker run -it -v .:/workdir bs-nix bash
+```
+
+#### Enter the Docker Shell
+```bash
+cd /workdir
+nix develop
+./build.sh
+```
 
 ### Build
 
